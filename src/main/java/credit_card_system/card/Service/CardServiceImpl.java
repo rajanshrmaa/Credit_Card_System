@@ -1,6 +1,5 @@
 package credit_card_system.card.Service;
 
-
 import credit_card_system.card.Dto.CardRequest;
 import credit_card_system.card.Dto.CardResponse;
 import credit_card_system.card.Entity.Card;
@@ -92,6 +91,21 @@ public class CardServiceImpl implements CardService {
                         new CardNotFoundException("Card not found"));
 
         return mapToResponse(card);
+    }
+
+    @Override
+    public CardResponse updateLimit(
+            String cardId,
+            Double limit) {
+
+        Card card = cardRepository.findById(cardId)
+                .orElseThrow(() ->
+                        new CardNotFoundException("Card not found"));
+
+        card.setCreditLimit(limit);
+        card.setAvailableLimit(limit);
+
+        return mapToResponse(cardRepository.save(card));
     }
 
     private String generateCardNumber() {

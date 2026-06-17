@@ -6,9 +6,13 @@ import credit_card_system.transaction.Dto.TransactionResponse;
 import credit_card_system.transaction.Service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
-
+@Tag(
+        name = "Transaction APIs",
+        description = "Transaction Operations"
+)
 @RestController
 @RequestMapping("/api/transactions")
 @RequiredArgsConstructor

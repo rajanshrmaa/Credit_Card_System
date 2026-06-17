@@ -1,5 +1,6 @@
 package credit_card_system.card.Controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import credit_card_system.card.Dto.CardRequest;
 import credit_card_system.card.Dto.CardResponse;
@@ -9,7 +10,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@Tag(
+        name = "Card APIs",
+        description = "Card Management Operations"
+)
 @RestController
 @RequestMapping("/api/cards")
 @RequiredArgsConstructor
@@ -22,6 +26,14 @@ public class CardController {
             @Valid @RequestBody CardRequest request) {
 
         return cardService.createCard(request);
+    }
+
+    @PutMapping("/limit/{cardId}")
+    public CardResponse updateLimit(
+            @PathVariable String cardId,
+            @RequestParam Double limit) {
+
+        return cardService.updateLimit(cardId, limit);
     }
 
     @GetMapping("/{id}")

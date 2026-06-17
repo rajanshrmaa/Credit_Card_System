@@ -18,4 +18,6 @@ public interface CardService {
     CardResponse unblockCard(String cardId);
 
     CardResponse validateCard(String cardNumber);
+
+    CardResponse updateLimit(String cardId, Double limit);
 }
